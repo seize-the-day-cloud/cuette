@@ -583,7 +583,7 @@ html[data-lang="en"] .lgt b[data-l="en"],html[data-lang="ko"] .lgt b[data-l="ko"
 .styt h2{font-size:clamp(28px,3.6vw,64px)}
 .styt .kb b{font-weight:800}
 .styi{height:calc(100vh - 230px);min-height:280px}
-.styi img{width:100%;height:100%;object-fit:cover;object-position:46% 50%;display:block}
+.styi img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
 .mdh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(16px,2.8vh,30px)}
 .mdr{display:flex;align-items:center;gap:18px}
 .mdr p{font-size:clamp(13px,1.05vw,17px);color:#4a4a4a}
@@ -627,7 +627,7 @@ html[data-lang="en"] .lgt b[data-l="en"],html[data-lang="ko"] .lgt b[data-l="ko"
 <header id="hd">
   <a class="lg" data-nav="top" aria-label="Cuette"></a>
   <nav>
-    <a data-nav="profile">Profile</a><a data-nav="zipper">Zipper</a><a data-nav="video">Video</a><a data-nav="md">MD</a><a data-nav="gallery">Gallery</a>
+    <a data-nav="profile">Profile</a><a data-nav="zipper">Zipper</a><a data-nav="video">Video</a><a data-nav="story">Story</a><a data-nav="md">MD</a><a data-nav="gallery">Gallery</a>
   </nav>
   <button class="r lgt" id="lang" type="button" aria-label="Language"><b data-l="en">EN</b><i>/</i><b data-l="ko">KO</b></button>
 </header>
@@ -694,6 +694,25 @@ html[data-lang="en"] .lgt b[data-l="en"],html[data-lang="ko"] .lgt b[data-l="ko"
     </section>
     <canvas class="zc"></canvas>
   </div>
+
+  <!-- STORY -->
+  <section class="screen" id="story" data-page data-rv>
+    <div class="sty">
+      <div class="styt">
+        <span class="label rv">Story</span>
+        <h2 class="rv" style="--d:.1s">cue + ette</h2>
+        <div class="kwhy">
+          <div class="kb rv" style="--d:.2s"><span class="label">01 Name</span>
+            <p><span class="l-en"><b>cue</b> is the signal sent to the stage just before the curtain rises. <b>-ette</b> is the French suffix for something small.</span><span class="l-ko"><b>cue</b>는 막이 오르기 직전 무대에 보내는 신호, <b>-ette</b>는 작은 것을 뜻하는 프랑스어 접미사입니다.</span></p></div>
+          <div class="kb rv" style="--d:.32s"><span class="label">02 Curtain</span>
+            <p><span class="l-en">The members live behind a curtain closed with a zipper, in a space of their own. We cannot go inside.</span><span class="l-ko">멤버들은 지퍼로 닫힌 막 너머, CUETTE만의 공간에 있습니다. 우리는 그 안으로 들어갈 수 없습니다.</span></p></div>
+          <div class="kb rv" style="--d:.44s"><span class="label">03 Doll</span>
+            <p><span class="l-en">Only the dolls made in their likeness cross the curtain and come to our side.</span><span class="l-ko">멤버를 닮은 인형만이 막을 넘어 우리 곁으로 옵니다.</span></p></div>
+        </div>
+      </div>
+      <div class="ri styi" style="--d:.2s"><img src="a/story-bag.jpg" alt=""></div>
+    </div>
+  </section>
 
   <!-- OFFICIAL MD -->
   <section class="screen" id="md" data-page data-rv>
@@ -898,7 +917,7 @@ $$('.kph figure').forEach(function(f,i){function kick(){var d=dolls[i];if(d)d.v+
   f.addEventListener('mouseenter',kick);f.addEventListener('click',function(e){e.stopPropagation();if(f.classList.toggle('on'))kick();});});
 
 /* ── 메인 루프 ── */
-var navs=$$('#hd nav a'),navIds=navs.map(function(a){return a.dataset.nav;}),endEl=$('#end'),nextEl=$('#md'),pos0=$('#pos0');
+var navs=$$('#hd nav a'),navIds=navs.map(function(a){return a.dataset.nav;}),endEl=$('#end'),nextEl=$('#story'),pos0=$('#pos0');
 function frame(now){
   var y=sc.scrollTop,H=sc.clientHeight,W=sc.clientWidth,max=sc.scrollHeight-H,dt=Math.min(.05,(now-lastT)/1000)||.016;
   bar.style.width=(max>0?y/max*100:0)+'%';
